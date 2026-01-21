@@ -1,0 +1,1080 @@
+:root{
+  --bg: #0b1220;
+  --panel: #0f1a2e;
+  --panel-2: #101f3a;
+  --text: #e7eefc;
+  --muted: #b8c7ea;
+  --border: rgba(255,255,255,.10);
+  --accent: #4cc9f0;
+  --accent-2: #a78bfa;
+  --good: #34d399;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(76,201,240,.15), transparent 60%),
+    radial-gradient(900px 500px at 90% 20%, rgba(167,139,250,.12), transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+a{ color: var(--accent); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+.container{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(11,18,32,.7);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+.brand-badge{
+  width:34px; height:34px;
+  display:grid; place-items:center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(76,201,240,.25), rgba(167,139,250,.25));
+  border: 1px solid var(--border);
+}
+
+.nav-links{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-left: 8px;
+}
+
+.nav-links a{
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--text);
+  border: 1px solid transparent;
+}
+.nav-links a:hover{
+  border-color: var(--border);
+  background: rgba(255,255,255,.04);
+  text-decoration:none;
+}
+
+.nav-actions{
+  margin-left:auto;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor:pointer;
+  font-weight: 650;
+}
+.btn:hover{ background: rgba(255,255,255,.08); }
+.btn-primary{
+  background: linear-gradient(135deg, rgba(76,201,240,.25), rgba(167,139,250,.20));
+}
+.btn-primary:hover{ filter: brightness(1.05); }
+
+.card{
+  background: linear-gradient(180deg, rgba(15,26,46,.9), rgba(16,31,58,.85));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+
+.hero{
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(76,201,240,.18), rgba(167,139,250,.12));
+}
+
+.h1{
+  font-size: 34px;
+  margin: 0 0 6px;
+}
+.subtitle{
+  color: var(--muted);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.justify{
+  text-align: justify;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.col-6{ grid-column: span 6; }
+.col-4{ grid-column: span 4; }
+.col-8{ grid-column: span 8; }
+.col-12{ grid-column: span 12; }
+
+@media (max-width: 860px){
+  .col-6,.col-4,.col-8{ grid-column: span 12; }
+}
+
+.kpi{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+}
+.kpi b{ font-size: 18px; }
+.kpi span{ color: var(--muted); font-size: 13px; }
+
+.table{
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.02);
+}
+.table th, .table td{
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.table th{
+  text-align:left;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing:.4px;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.03);
+}
+.table tr:hover td{ background: rgba(255,255,255,.03); }
+
+.badge{
+  display:inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.badge-good{ border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.12); }
+.badge-warn{ border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.12); }
+.badge-bad{ border-color: rgba(251,113,133,.35); background: rgba(251,113,133,.12); }
+
+.input, select, textarea{
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.18);
+  color: var(--text);
+  outline: none;
+}
+textarea{ min-height: 110px; resize: vertical; }
+
+.label{
+  font-size: 13px;
+  color: var(--muted);
+  margin: 10px 0 6px;
+  display:block;
+}
+
+.alert{
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.03);
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+.alert.ok{ border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.10); }
+.alert.warn{ border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.10); }
+
+.footer-note{
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 14px;
+}
+/* === NAV FIX + LOOK PRO === */
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: linear-gradient(90deg, rgba(15,26,46,.95), rgba(16,31,58,.95));
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.nav-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display:flex;
+  align-items:center;
+  gap: 14px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  min-width: 260px;
+}
+
+.brand-badge{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display:grid;
+  place-items:center;
+  font-size: 20px;
+  background: linear-gradient(135deg, rgba(76,201,240,.28), rgba(167,139,250,.22));
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.brand-title{
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .6px;
+  line-height: 1.1;
+}
+
+.brand-sub{
+  font-size: 12px;
+  color: rgba(231,238,252,.75);
+  margin-top: 2px;
+}
+
+.pill{
+  display:inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  margin-left: 8px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex: 1;
+}
+
+.nav-link{
+  color: rgba(231,238,252,.95);
+  text-decoration:none;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.nav-link:hover{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.14);
+  text-decoration:none;
+}
+
+.nav-actions{
+  display:flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.btn{
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.05);
+  color: rgba(231,238,252,.95);
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.btn:hover{
+  background: rgba(255,255,255,.10);
+}
+
+.btn-primary{
+  border-color: rgba(76,201,240,.30);
+  background: linear-gradient(135deg, rgba(76,201,240,.25), rgba(167,139,250,.20));
+}
+
+@media (max-width: 980px){
+  .brand{ min-width: unset; }
+  .nav-inner{ flex-wrap: wrap; }
+  .nav-actions{ width: 100%; justify-content: center; }
+  .nav-links{ width: 100%; }
+}
+
+
+/* Botones pequeños para acciones */
+.btn-sm{
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.btn-danger{
+  border-color: rgba(251,113,133,.35);
+  background: rgba(251,113,133,.14);
+}
+.btn-danger:hover{
+  background: rgba(251,113,133,.22);
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+/* === FIX: Botones de ACCIONES en tablas (compactos y sin desbordar) === */
+.table td:last-child{
+  width: 120px;            /* ajusta si quieres más/menos */
+  white-space: nowrap;
+}
+
+.actions{
+  display:flex;
+  flex-direction: column;  /* uno debajo del otro */
+  gap: 6px;
+  align-items: stretch;    /* mismo ancho dentro de la celda */
+}
+
+.btn-sm{
+  padding: 6px 8px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  line-height: 1.1;
+  width: 100%;             /* se adapta a la celda */
+}
+
+.btn-danger.btn-sm{
+  padding: 6px 8px !important;
+}
+
+/* Si tus botones tienen iconos/emoji y se ven grandes */
+.btn-sm span, .btn-sm i{
+  font-size: 12px;
+}
+.table{
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.table th, .table td{
+  white-space: nowrap;
+}
+
+/* ================================
+   TABLAS COMPACTAS (Riesgos / Activos)
+   ================================ */
+
+/* Reduce altura general de filas */
+.table th,
+.table td {
+  padding: 10px 12px !important;
+  vertical-align: middle !important;
+  line-height: 1.2 !important;
+}
+
+/* Encabezado más compacto */
+.table th {
+  font-size: 13px !important;
+  letter-spacing: 0.03em;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* Texto de celdas */
+.table td {
+  font-size: 14px !important;
+}
+
+/* Columnas numéricas (P, I, R, Prioridad) centradas y angostas */
+.table th:nth-child(1),
+.table td:nth-child(1),
+.table th:nth-child(5),
+.table td:nth-child(5),
+.table th:nth-child(6),
+.table td:nth-child(6),
+.table th:nth-child(7),
+.table td:nth-child(7) {
+  text-align: center !important;
+  width: 60px !important;
+  white-space: nowrap !important;
+}
+
+/* Columna NIVEL un poco más angosta */
+.table th:nth-child(8),
+.table td:nth-child(8) {
+  width: 90px !important;
+  text-align: center !important;
+}
+
+/* Columna ACCIONES más compacta */
+.table th:last-child,
+.table td:last-child {
+  width: 120px !important;
+  min-width: 120px !important;
+  max-width: 120px !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  text-align: center !important;
+}
+
+/* Contenedor de botones */
+.actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+
+/* Botones pequeños reales */
+.actions .btn {
+  width: 100% !important;
+  padding: 6px 8px !important;
+  font-size: 12px !important;
+  border-radius: 10px !important;
+  line-height: 1.1 !important;
+  min-height: 32px !important;
+}
+
+/* Badges más chicos */
+.badge {
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  border-radius: 999px !important;
+}
+
+/* Evita que textos cortos se vean raros */
+.table td:empty::after {
+  content: "—";
+  color: rgba(255,255,255,0.3);
+}
+
+/* Escenario y Riesgo con ancho máximo y salto elegante */
+.table td:nth-child(3),
+.table td:nth-child(4) {
+  max-width: 260px;
+  white-space: normal !important;
+  word-break: break-word;
+}
+/* ================================
+   SOLO Activos/Riesgos: tabla compacta
+   (cuando uses class="table table-compact")
+   ================================ */
+
+.table.table-compact th,
+.table.table-compact td{
+  padding: 7px 16px !important;
+  line-height: 1.1 !important;
+  font-size: 13px !important;
+  vertical-align: middle !important;
+}
+
+.table.table-compact th{
+  font-size: 12px !important;
+}
+
+/* badges aún más chicos en compact */
+.table.table-compact .badge{
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+}
+
+/* acciones compactas SOLO en table-compact */
+.table.table-compact .actions{
+  display:flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  align-items: stretch !important;
+}
+
+.table.table-compact .actions .btn,
+.table.table-compact .actions button{
+  width: 100% !important;
+  padding: 5px 6px !important;
+  font-size: 11px !important;
+  border-radius: 8px !important;
+  min-height: 28px !important;
+}
+
+/* columnita acciones más angosta */
+.table.table-compact th:last-child,
+.table.table-compact td:last-child{
+  width: 95px !important;
+  min-width: 95px !important;
+  max-width: 95px !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+}
+
+/* números centrados (P/I/R/PRIORIDAD) en riesgos compact */
+.table.table-compact th:nth-child(1),
+.table.table-compact td:nth-child(1),
+.table.table-compact th:nth-child(5),
+.table.table-compact td:nth-child(5),
+.table.table-compact th:nth-child(6),
+.table.table-compact td:nth-child(6),
+.table.table-compact th:nth-child(7),
+.table.table-compact td:nth-child(7){
+  text-align:center !important;
+  width: 48px !important;
+  min-width: 48px !important;
+}
+
+/* Activos: hace más “amigables” las columnas largas */
+.table.table-compact td{
+  white-space: nowrap;
+}
+.table.table-compact td:nth-child(2), /* nombre */
+.table.table-compact td:nth-child(9){ /* dependencias */
+  white-space: normal !important;
+  max-width: 200px !important;
+  word-break: break-word !important;
+}
+/* ================================
+   SOLO TABLA DE RIESGOS
+   ================================ */
+
+.table.table-riesgos th,
+.table.table-riesgos td {
+  padding: 9px 20.7px !important;
+  line-height: 1.1 !important;
+  font-size: 13px !important;
+  vertical-align: middle !important;
+}
+
+.table.table-riesgos th {
+  font-size: 12px !important;
+}
+
+/* Columnas numéricas compactas */
+.table.table-riesgos th:nth-child(1),
+.table.table-riesgos td:nth-child(1), /* Prioridad */
+.table.table-riesgos th:nth-child(5),
+.table.table-riesgos td:nth-child(5), /* P */
+.table.table-riesgos th:nth-child(6),
+.table.table-riesgos td:nth-child(6), /* I */
+.table.table-riesgos th:nth-child(7),
+.table.table-riesgos td:nth-child(7)  /* R */ {
+  width: 46px !important;
+  min-width: 46px !important;
+  text-align: center !important;
+}
+
+/* Columna NIVEL */
+.table.table-riesgos th:nth-child(8),
+.table.table-riesgos td:nth-child(8) {
+  width: 80px !important;
+  min-width: 80px !important;
+  text-align: center !important;
+}
+
+/* Columna PII */
+.table.table-riesgos th:nth-child(10),
+.table.table-riesgos td:nth-child(10) {
+  width: 55px !important;
+  min-width: 55px !important;
+  text-align: center !important;
+}
+
+/* Columna FECHA */
+.table.table-riesgos th:nth-child(11),
+.table.table-riesgos td:nth-child(11) {
+  width: 95px !important;
+  min-width: 95px !important;
+  text-align: center !important;
+}
+
+/* Columna ACCIONES */
+.table.table-riesgos th:last-child,
+.table.table-riesgos td:last-child {
+  width: 90px !important;
+  min-width: 90px !important;
+  max-width: 90px !important;
+  padding-left: 6px !important;
+  padding-right: 6px !important;
+  text-align: center !important;
+}
+
+/* Botones aún más chicos SOLO en riesgos */
+.table.table-riesgos .actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+.table.table-riesgos .actions .btn {
+  width: 100% !important;
+  padding: 5px 6px !important;
+  font-size: 11px !important;
+  border-radius: 8px !important;
+  min-height: 28px !important;
+}
+
+/* Badges compactos SOLO en riesgos */
+.table.table-riesgos .badge {
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+}
+
+/* Riesgo y Escenario más angostos */
+.table.table-riesgos td:nth-child(3),
+.table.table-riesgos th:nth-child(3),
+.table.table-riesgos td:nth-child(4),
+.table.table-riesgos th:nth-child(4) {
+  max-width: 180px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+/* ================================
+   SOLO tabla: Riesgos pendientes
+   ================================ */
+.table.table-pendientes td[colspan]{
+  text-align: center !important;
+  padding: 11px 11px !important;
+  font-weight: 800;
+}
+
+/* Que el mensaje se vea bonito tipo “empty state” */
+.table.table-pendientes td[colspan]{
+  color: rgba(255,255,255,.85);
+}
+
+/* Ajusta la fila vacía para que no quede “cortada” */
+.table.table-pendientes tr td[colspan]{
+  border-bottom: none !important;
+}
+
+/* (Opcional) Haz la tabla un poquito más compacta sin afectar otras */
+.table.table-pendientes th,
+.table.table-pendientes td{
+  padding: 17px 36px !important;
+  line-height: 1.15 !important;
+  vertical-align: middle !important;
+}
+/* ================================
+   SOLO botón "Configurar" en Pendientes
+   ================================ */
+.table.table-pendientes .btn {
+  padding: 4px 5.4px !important;
+  font-size: 10px !important;
+  border-radius: 10px !important;
+  min-height: 32px !important;
+  line-height: 1.1 !important;
+}
+
+/* Si quieres aún más pequeño */
+.table.table-pendientes .btn-smaller {
+  padding: 5px 8px !important;
+  font-size: 11px !important;
+  min-height: 28px !important;
+}
+/* ================================
+   Mover botón "Configurar" a la izquierda
+   SOLO en tabla de pendientes
+   ================================ */
+
+.table.table-pendientes td:last-child {
+  text-align: left !important;   /* en vez de centrado */
+  padding-left: 20px !important; /* controla cuánto se mueve a la izquierda */
+}
+
+.table.table-pendientes .btn {
+  margin-left: 0 !important;
+}
+/* ================================
+   TABLA: Tratamientos configurados
+   ================================ */
+.table.table-trat-activos th,
+.table.table-trat-activos td{
+  padding: 8px 8px !important;
+  font-size: 13px !important;
+  line-height: 1.15 !important;
+  vertical-align: middle !important;
+}
+
+.table.table-trat-activos th{
+  font-size: 12px !important;
+}
+
+.table.table-trat-activos .badge{
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+}
+
+/* Columna ID y RID compactas */
+.table.table-trat-activos th:nth-child(1),
+.table.table-trat-activos td:nth-child(1),
+.table.table-trat-activos th:nth-child(2),
+.table.table-trat-activos td:nth-child(2){
+  width: 60px !important;
+  min-width: 80px !important;
+  white-space: nowrap !important;
+}
+
+/* Fecha objetivo compacta */
+.table.table-trat-activos th:nth-child(8),
+.table.table-trat-activos td:nth-child(8){
+  width: 60px !important;
+  min-width: 90px !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+
+/* Acciones (si tienes columna de acciones en esa tabla) */
+.table.table-trat-activos th:last-child,
+.table.table-trat-activos td:last-child{
+  width: 60px !important;
+  min-width: 95px !important;
+  text-align: center !important;
+}
+
+/* ================================
+   TABLA: Historial riesgos neutralizados
+   ================================ */
+.table.table-historial th,
+.table.table-historial td{
+  padding: 9px 40px   !important;
+  font-size: 13px !important;
+  line-height: 1.15 !important;
+  vertical-align: middle !important;
+}
+
+.table.table-historial th{
+  font-size: 12px !important;
+}
+
+/* Historial más “limpio”, sin scroll feo */
+.table.table-historial{
+  table-layout: 110px;
+}
+
+/* Columnas cortas del historial centradas */
+.table.table-historial th:nth-child(4),
+.table.table-historial td:nth-child(4), /* R */
+.table.table-historial th:nth-child(6),
+.table.table-historial td:nth-child(6){ /* Neutralizado */
+  text-align: center !important;
+  white-space: nowrap !important;
+  width: 130px !important;
+  min-width: 150px !important;
+}
+
+/* Badges del historial */
+.table.table-historial .badge{
+  padding: 3px 24px !important;
+  font-size: 11px !important;
+}
+/* ================================
+   HISTORIAL: centrar POR TRATAMIENTO
+   ================================ */
+.table.table-historial th:last-child,
+.table.table-historial td:last-child{
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+/* ================================
+   HISTORIAL: fondo hasta el final
+   ================================ */
+
+/* Asegura que la tabla ocupe todo el ancho del contenedor */
+.table.table-historial{
+  width: 100% !important;
+  min-width: 100% !important;
+  display: table !important;  /* evita corte de fondo */
+  border-collapse: separate !important;
+}
+
+/* Si tu .table tiene wrapper con overflow */
+.card .table.table-historial{
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+
+/* Ajusta filas para que no “corten” el fondo */
+.table.table-historial tr{
+  background: transparent !important;
+}
+
+/* Refuerza fondo uniforme en celdas */
+.table.table-historial td,
+.table.table-historial th{
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.03),
+    rgba(255,255,255,0.01)
+  ) !important;
+}
+/* HISTORIAL: que "POR TRATAMIENTO" no se corte */
+.table.table-historial th:last-child,
+.table.table-historial td:last-child{
+  text-align: center !important;
+  white-space: nowrap !important;
+  min-width: 140px !important;   /* dale espacio */
+  width: 140px !important;
+}
+
+/* Si el header sigue cortándose, permite salto SOLO en el header */
+.table.table-historial th:last-child{
+  white-space: normal !important;
+}
+
+/* ================================
+   DASHBOARD
+   ================================ */
+.kpi-grid{
+  display:grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 14px 0 6px;
+}
+.kpi{
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.kpi-title{
+  font-size: 12px;
+  opacity: .85;
+  margin-bottom: 6px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+.kpi-value{
+  font-size: 28px;
+  font-weight: 900;
+}
+
+.charts-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 10px;
+}
+.chart-card{
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 18px;
+  padding: 14px 14px 10px;
+}
+.chart-card h3{
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.chart-card .subtitle{
+  margin-top: -4px;
+}
+
+@media (max-width: 1100px){
+  .kpi-grid{ grid-template-columns: repeat(3, 1fr); }
+  .charts-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px){
+  .kpi-grid{ grid-template-columns: repeat(2, 1fr); }
+  .charts-grid{ grid-template-columns: 1fr; }
+}
+/* ================================
+   HOME / CENTRO DE MANDO
+   ================================ */
+.home-hero{
+  padding: 18px;
+}
+.home-hero-inner{
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 16px;
+  align-items: start;
+}
+.home-title{
+  font-size: 34px;
+  margin: 0 0 4px;
+  letter-spacing: .04em;
+}
+.home-tagline{
+  margin: 0 0 10px;
+  opacity: .9;
+  font-weight: 800;
+}
+.home-desc{
+  margin: 0 0 14px;
+  opacity: .9;
+}
+.quick-actions{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-mini{
+  display:flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.home-kpis{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.home-chart{
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 16px;
+  padding: 12px;
+}
+.home-chart-title{
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.home-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.home-panel h3{
+  margin-top: 0;
+}
+
+.home-list{
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  margin-right: 10px;
+  border: 1px solid rgba(255,255,255,.10);
+}
+.pill-good{ background: rgba(0,255,170,.10); }
+.pill-warn{ background: rgba(255,200,0,.10); }
+.pill-bad{  background: rgba(255,80,80,.12); }
+
+.home-top{
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display:flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.home-top li{
+  display:flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.02);
+}
+.home-top-title{
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.home-top-sub{
+  font-size: 12px;
+  opacity: .88;
+}
+.home-top-actions{
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 140px;
+}
+.btn-smaller{
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  border-radius: 10px !important;
+  min-height: 32px !important;
+}
+
+.home-steps{
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.step{
+  display:flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.02);
+}
+.step-n{
+  width: 30px;
+  height: 30px;
+  border-radius: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight: 900;
+  background: rgba(255,255,255,.06);
+}
+
+@media (max-width: 1100px){
+  .home-hero-inner{ grid-template-columns: 1fr; }
+  .home-grid{ grid-template-columns: 1fr; }
+}

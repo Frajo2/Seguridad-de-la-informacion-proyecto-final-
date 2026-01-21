@@ -1,0 +1,2 @@
+T-003|R-002|dad|Jorge|Transferir|Backups|Gerencia|2026-03-22|Implementado|Ticket #5323|2026-01-20|Cierre:2026-01-21
+T-005|R-003|fsfs|Richitar|Aceptar|MFA|Mat sanch|2026-12-19|Finalizado|Ticket #5327|2026-01-21|Cierre:2026-01-21

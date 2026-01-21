@@ -1,0 +1,3 @@
+R-001|Ransomware|Sin configuracion anti Ransomware, sin backups|PC_MatSanch|Media|No|4|5|0|5|20|Crítico|2026-01-21
+R-002|DDOS|fadad|Jorge|Alta|No|3|1|0|1|3|Bajo|2026-01-21
+R-003|Puerto abierto|dadasd|PC_MatSanch|Media|No|2|3|0|3|6|Medio|2026-01-21

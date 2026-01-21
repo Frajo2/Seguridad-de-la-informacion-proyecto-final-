@@ -1,0 +1,3 @@
+A-001|PC_MatSanch|Hardware|Endpoint|Matriz|Matias Sanchez|Ricardo Arjona|No|Misional|Media|No|2026-01-20
+A-002|Jorge|Hardware|dasd|Matriz|Matias Sanchez|Ricardo Arjona|No|Misional|Alta|No|2026-01-20
+A-003|Richitar|Datos|RICHITAAAR|Quitooo|Jorge Gonzalez|Jorge Gonzalez|Mat sanch|Crítico|Media|Si|2026-01-20
